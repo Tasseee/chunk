@@ -62,7 +62,10 @@ function render() {
     document.querySelector('[data-layer="' + type + '"]').checked
   ).length;
 
-  $("#count").textContent = String(visible.length).padStart(2, "0");
+  const displayedCount = visible.filter((object) =>
+    document.querySelector('[data-layer="' + object.type + '"]').checked
+  ).length;
+  $("#count").textContent = String(displayedCount).padStart(2, "0");
   $("#layers").textContent = String(activeLayers).padStart(2, "0");
   $("#rangeStat").textContent = maxRange + " m";
   $("#rangeCaption").textContent = maxRange + " M";
